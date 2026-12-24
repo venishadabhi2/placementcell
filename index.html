@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Placement Cell</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Smart Placement Cell</h1>
+    <div id="navUser" class="nav-user"></div>
+  </header>
+
+  <main class="container">
+    <!-- Auth View -->
+    <section id="authView" class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-header">
+          <span class="auth-pill" id="authRoleBadge">Student Portal</span>
+          <h2 id="authTitle">Welcome back</h2>
+          <p id="authSubtitle" class="auth-sub">Sign in to view drives, apply, and track interview updates.</p>
+        </div>
+
+        <div class="tabs" id="loginModeTabs">
+          <button type="button" id="tabStudentLogin" class="tab active" onclick="switchLoginMode('student')">Student Login</button>
+          <button type="button" id="tabAdminLogin" class="tab" onclick="switchLoginMode('admin')">Admin Login</button>
+        </div>
+
+        <form id="loginForm">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@college.edu" />
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="Enter password" />
+          <button class="btn btn-full" id="loginSubmitBtn" type="submit">Continue as Student</button>
+
+          <p class="auth-switch" id="registerPrompt">
+            New student?
+            <button type="button" class="link-btn" onclick="openRegister()">Create an account</button>
+          </p>
+        </form>
+
+        <form id="registerForm" class="hidden">
+          <label>Full Name</label>
+          <input type="text" id="regName" required placeholder="Your full name" />
+          <label>Email</label>
+          <input type="email" id="regEmail" required placeholder="you@college.edu" />
+          <label>Password</label>
+          <input type="password" id="regPassword" required minlength="4" placeholder="Minimum 4 characters" />
+          <label>Role</label>
+          <select id="regRole" onchange="toggleStudentFields()">
+            <option value="student">Student</option>
+            <option value="admin">Admin / T&P</option>
+          </select>
+          <div id="studentExtra">
+            <div class="two-col">
+              <div>
+                <label>Branch</label>
+                <input type="text" id="regBranch" value="CSE" placeholder="CSE, IT, ECE" />
+              </div>
+              <div>
+                <label>CGPA</label>
+                <input type="number" id="regCgpa" step="0.1" min="0" max="10" value="7.5" />
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-full" type="submit">Create Account</button>
+
+          <p class="auth-switch">
+            Already registered?
+            <button type="button" class="link-btn" onclick="backToLogin('student')">Back to Login</button>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Student Dashboard -->
+    <section id="studentView" class="hidden">
+      <div class="card">
+        <h2>My Updates & Scheduled Tests / Interviews</h2>
+        <div id="studentUpdates"></div>
+      </div>
+
+      <h2>Job Drives</h2>
+      <div id="studentDrives" class="grid"></div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="adminView" class="hidden">
+      <div class="card">
+        <h2>Post New Job Drive</h2>
+        <form id="driveForm" class="grid-form">
+          <input type="text" id="driveCompany" placeholder="Company Name" required />
+          <input type="text" id="driveRole" placeholder="Role (e.g. Full-Stack Intern)" required />
+          <input type="text" id="driveCtc" placeholder="CTC (e.g. 6 LPA)" required />
+          <input type="number" id="driveCgpa" step="0.1" min="0" max="10" value="7.0" placeholder="Min CGPA" required />
+          <button class="btn" type="submit">+ Add Drive</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Who Applied vs Who Didn't</h2>
+        <div class="row-between">
+          <label for="adminDriveSelect">Select Drive:</label>
+          <select id="adminDriveSelect" onchange="renderAdmin()"></select>
+        </div>
+        <div id="adminSummary" class="grid-2" style="margin-top:1rem;"></div>
+      </div>
+
+      <div class="card">
+        <h2>Applications: Select / Reject / Schedule Test or Interview</h2>
+        <div id="adminApplications" class="table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
