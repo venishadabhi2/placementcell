@@ -8,7 +8,6 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from models import Application, Drive, User, db
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 FRONTEND_DIR = BASE_DIR
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-change-this-secret-key")
@@ -19,6 +18,8 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 CORS(app, supports_credentials=True)
 db.init_app(app)
+with app.app_context():
+    db.create_all()
 
 
 # ---- Helpers ----
