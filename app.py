@@ -9,6 +9,7 @@ from models import Application, Drive, User, db
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 FRONTEND_DIR = BASE_DIR
+
 app = Flask(__name__, static_folder=FRONTEND_DIR, static_url_path="")
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-change-this-secret-key")
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{os.path.join(BASE_DIR, 'placement.db')}"
@@ -18,8 +19,6 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 CORS(app, supports_credentials=True)
 db.init_app(app)
-with app.app_context():
-    db.create_all()
 
 
 # ---- Helpers ----
@@ -53,14 +52,17 @@ def admin_required(fn):
 
 
 def seed_data():
-    if User.query.count() == 0:
-        db.session.add_all([
+    if not User.query.filter_by(email="admin@college.edu").first():
+        db.session.add(
             User(
                 name="T&P Admin",
                 email="admin@college.edu",
                 password_hash=generate_password_hash("1234"),
                 role="admin",
-            ),
+            )
+        )
+    if not User.query.filter_by(email="student@college.edu").first():
+        db.session.add(
             User(
                 name="Aarav Patel",
                 email="student@college.edu",
@@ -68,14 +70,19 @@ def seed_data():
                 role="student",
                 branch="CSE",
                 cgpa=8.1,
-            ),
-        ])
+            )
+        )
     if Drive.query.count() == 0:
         db.session.add_all([
             Drive(company="TechNova", role="Full-Stack Intern", ctc="6 LPA", min_cgpa=7.0),
             Drive(company="DataPulse", role="Data Analyst", ctc="7.5 LPA", min_cgpa=7.5),
         ])
     db.session.commit()
+
+
+with app.app_context():
+    db.create_all()
+    seed_data()
 
 
 # ---- Frontend Routes ----
@@ -273,7 +280,4 @@ def update_application(_admin, app_id):
 
 
 if __name__ == "__main__":
-    with app.app_context():
-        db.create_all()
-        seed_data()
     app.run(debug=True, port=5000)
